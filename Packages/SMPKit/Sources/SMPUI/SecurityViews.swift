@@ -203,9 +203,13 @@ struct SigningView: View {
         Form {
             Section("Current git settings") {
                 if let state = security.gitState {
-                    LabeledContent("Signs commits", value: state.signsCommits ? "Yes" : "No")
-                    LabeledContent("Format", value: state.format ?? "openpgp (default)")
-                    LabeledContent("Signing key", value: state.signingKey ?? "None")
+                    // `value:` takes plain text, so the words are looked up in the String Catalog here.
+                    LabeledContent(
+                        "Signs commits",
+                        value: state.signsCommits ? String(localized: "Yes") : String(localized: "No")
+                    )
+                    LabeledContent("Format", value: state.format ?? String(localized: "openpgp (default)"))
+                    LabeledContent("Signing key", value: state.signingKey ?? String(localized: "None"))
                 } else {
                     ProgressView().controlSize(.small)
                 }
@@ -215,7 +219,12 @@ struct SigningView: View {
                     Text("Choose a key").tag(String?.none)
                     ForEach(candidates) { Text($0.displayName).tag(Optional($0.id)) }
                 }
-                TextField("Email you commit with", text: $email)
+                // Label above the field: beside it, long translations squeeze the address out of view.
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("Email you commit with")
+                    TextField("Email you commit with", text: $email)
+                        .labelsHidden()
+                }
                 Toggle("Also sign tags", isOn: $signTags)
                 Button("Preview Changes…") { Task { await preview() } }
                     .disabled(item == nil || email.isEmpty)
