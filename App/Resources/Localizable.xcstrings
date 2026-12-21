@@ -4038,6 +4038,16 @@
         }
       }
     },
+    "No": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nein"
+          }
+        }
+      }
+    },
     "No Finding Selected": {
       "localizations": {
         "de": {
@@ -9268,6 +9278,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "nur, wenn dein Schlüssel danach fragt"
+          }
+        }
+      }
+    },
+    "openpgp (default)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "openpgp (Standard)"
           }
         }
       }
